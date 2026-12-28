@@ -1,0 +1,262 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Priyanshi ji 2027</title>
+<meta name="claude:search" content="An animated Hinglish New Year 2027 greeting page for Priyanshi ji. Tap golgappe one by one to open wishes, watch fireworks and a midnight countdown on a night sky.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Kalam:wght@300;400&display=swap">
+<style>
+/* layout: night sky, one centred column: greeting, countdown, golgappa plate, hidden note */
+:root{--sky:#14123a;--deep:#2a1a55;--ink:#fff4e6;--soft:#c9bfe8;--gold:#ffc861;--pink:#ff8fab;color-scheme:dark}
+html{background:var(--sky);overflow-x:hidden}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(180deg,var(--sky),var(--deep) 60%,var(--sky));color:var(--ink);font-family:"Kalam",cursive;font-size:18px;line-height:1.6;text-align:center;overflow-x:hidden;min-height:100vh}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,.num,button{font-family:"Baloo 2",system-ui,sans-serif}
+h1{font-size:clamp(44px,13vw,72px);line-height:1.1;margin:8px 0;color:var(--gold);text-shadow:0 0 28px #ffc86166;animation:rise 1.2s ease-out both}
+h2{font-size:28px;margin:0 0 4px}
+.lead{color:var(--soft);animation:rise 1.2s .3s ease-out both}
+.year{display:flex;justify-content:center;gap:4px;font:800 clamp(64px,22vw,120px)/1.1 "Baloo 2",sans-serif}
+.year span{display:inline-block;color:var(--pink);animation:bob 2.6s ease-in-out infinite}
+.year span:nth-child(2){animation-delay:.2s}.year span:nth-child(3){animation-delay:.4s}.year span:nth-child(4){animation-delay:.6s;color:var(--gold)}
+section{margin-top:56px}
+.food{position:relative;margin-top:56px;padding:44px 12px 28px;border-radius:24px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27150%27%20opacity%3D%27.22%27%20font-size%3D%2730%27%3E%3Ctext%20x%3D%2714%27%20y%3D%2734%27%3E%F0%9F%8C%B6%EF%B8%8F%3C/text%3E%3Ctext%20x%3D%2778%27%20y%3D%2758%27%3E%F0%9F%A5%9F%3C/text%3E%3Ctext%20x%3D%27136%27%20y%3D%2730%27%3E%F0%9F%8D%8B%3C/text%3E%3Ctext%20x%3D%2744%27%20y%3D%27108%27%3E%F0%9F%8D%AB%3C/text%3E%3Ctext%20x%3D%27108%27%20y%3D%27120%27%3E%F0%9F%8D%A6%3C/text%3E%3Ctext%20x%3D%27150%27%20y%3D%27100%27%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E"),linear-gradient(160deg,#8a2433,#a8481f 55%,#7a1f45);box-shadow:0 18px 40px #0006}
+.food::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:radial-gradient(circle at 20px 6px,#ffc861 19px,#0000 20px) 0 0/40px 26px}
+.food::after{content:"";position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,#ffc861 0 40px,#fff4e6 40px 80px)}
+.food section:first-child{margin-top:0}
+.food .lead,.food h2{color:var(--ink);text-shadow:0 2px 6px #0008}
+.food .say{text-shadow:0 2px 6px #0008}
+#cover{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,env(safe-area-inset-top,0px)) 16px;background:radial-gradient(circle,var(--deep),var(--sky));transition:opacity .7s,visibility .7s}
+#cover.gone{opacity:0;visibility:hidden}
+.env{font-size:96px;animation:bob 2s ease-in-out infinite}
+.wheelbox{position:relative;width:min(280px,80vw);margin:22px auto}
+.wheelbox::after{content:"";position:absolute;top:-8px;left:50%;translate:-50%;border:14px solid transparent;border-top:26px solid var(--ink)}
+#wheel{aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);background:conic-gradient(#ff8fab 0 60deg,#6d55c4 0 120deg,#e8892f 0 180deg,#2f9c8a 0 240deg,#c94f6d 0 300deg,#4a78d0 0);transition:rotate 4s cubic-bezier(.15,.7,.1,1);position:relative}
+#wheel span{position:absolute;inset:0;padding-top:16px;font-size:34px}
+.sky2{position:relative;height:240px;overflow:hidden;border-radius:18px;background:linear-gradient(#0b0a24,#33246a);margin-bottom:14px}
+.lantern{position:absolute;bottom:-70px;width:46px;height:60px;border-radius:45% 45% 25% 25%;background:linear-gradient(#ffe3a0,#ff9a3c);box-shadow:0 0 34px 8px #ffab4a99;animation:fly 7s ease-in forwards}
+@keyframes fly{to{bottom:115%;transform:scale(.4) translateX(60px)}}
+input{box-sizing:border-box;width:100%;max-width:340px;padding:12px 18px;border-radius:30px;border:2px solid #ffffff40;background:#ffffff12;color:var(--ink);font:18px "Kalam",cursive;text-align:center;margin-bottom:14px}
+.scratch{position:relative;max-width:320px;margin:18px auto 10px;border-radius:18px;overflow:hidden;background:var(--ink);color:#2b2150;min-height:150px;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#foil{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:15px;cursor:pointer}
+.tap{display:inline-block;margin-top:14px;padding:6px 18px;border-radius:30px;background:var(--ink);color:#2b2150;font:800 18px "Baloo 2",sans-serif;animation:bob 1.2s ease-in-out infinite}
+.puri:not(.done),.momo:not(.done){outline:3px solid #fff4e6;outline-offset:3px;animation:bob 3s ease-in-out infinite,ring 1.4s ease-in-out infinite}
+@keyframes ring{50%{outline-offset:9px;outline-color:#fff4e622}}
+.momo.done{filter:brightness(.75)}
+#box{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:#0a0820b3}
+#box>div{width:100%;max-width:340px;padding:28px 22px;border-radius:26px;background:var(--ink);color:#2b2150;border:5px solid var(--gold);box-shadow:0 0 40px #ffc86180;animation:rise .45s ease-out}
+#icon{font-size:56px;line-height:1.2}
+#msg{font-size:21px;margin:8px 0 18px}
+.count{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.count div{background:#ffffff12;border-radius:14px;padding:8px 0;width:72px;font-size:13px;color:var(--soft)}
+.num{display:block;font-size:30px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.plate{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px auto;padding:24px;max-width:360px;border-radius:50%/34%;background:radial-gradient(#4b3a82,#2f2262);box-shadow:inset 0 0 0 6px #ffffff14,0 18px 40px #0006}
+.steamer{display:flex;justify-content:center;gap:14px;margin:48px auto 20px;padding:18px 12px;max-width:340px;border-radius:24px;background:repeating-linear-gradient(90deg,#b9854a 0 18px,#a06f39 18px 20px);box-shadow:inset 0 0 0 7px #7a5128,0 18px 40px #0006}
+.momo{position:relative;width:84px;height:66px;border:0;cursor:pointer;border-radius:50% 50% 42% 42%/66% 66% 34% 34%;background:repeating-conic-gradient(from 150deg at 50% 0,#0000 0 9deg,#c9a97a55 10deg 12deg),radial-gradient(circle at 38% 34%,#fffdf6,#f3e3c3 60%,#d9bd8e);box-shadow:0 7px 10px #0006;transition:scale .2s}
+.momo::before{content:"~ ~";position:absolute;left:0;right:0;top:-34px;font-size:26px;color:#fff;rotate:-8deg;animation:steam 2s ease-in-out infinite}
+.momo:hover{scale:1.08}.momo:active{scale:.9}
+@keyframes steam{from{opacity:0;translate:0 10px}50%{opacity:.7}to{opacity:0;translate:0 -12px}}
+#wish,.say{min-height:5.2em;font-size:21px;margin:0 auto;max-width:32ch}
+.puri{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 42%,#3f6b2a 0 17%,#8a4b16 19% 23%,transparent 24%),radial-gradient(circle at 35% 30%,#ffe2a0,#e8a13c 55%,#a8601c);box-shadow:0 8px 14px #0007;animation:bob 3s ease-in-out infinite;transition:scale .2s,filter .3s}
+.puri:nth-child(even){animation-delay:-1.5s}
+.puri:hover{scale:1.08}.puri:active{scale:.9}
+.puri.done{filter:saturate(.3) brightness(.7);animation:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pop{animation:rise .6s ease-out}
+.btn{border:0;border-radius:40px;padding:12px 28px;font-size:18px;font-weight:800;background:var(--pink);color:var(--sky);cursor:pointer;animation:glow 2s infinite}
+#note{background:var(--ink);color:#2b2150;border-radius:18px;padding:28px 22px;margin-top:56px;min-height:120px;animation:rise 1s ease-out}
+#note p{margin:0 0 14px;opacity:0;animation:rise 1s ease-out forwards}
+#note p:nth-child(2){animation-delay:1.4s}#note p:nth-child(3){animation-delay:2.8s}#note p:nth-child(4){animation-delay:4.2s}#note p:nth-child(5){animation-delay:5.6s}
+.heart{position:fixed;bottom:-30px;z-index:1;color:var(--pink);opacity:.45;pointer-events:none;animation:up linear forwards}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes glow{50%{box-shadow:0 0 28px var(--pink)}}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}#sky,.heart{display:none}}
+</style>
+
+<canvas id="sky"></canvas>
+<div id="box" role="dialog" aria-modal="true" aria-labelledby="msg" hidden>
+  <div><div id="icon" aria-hidden="true"></div><p id="msg"></p><button class="btn" id="ok">Theek hai</button></div>
+</div>
+<div id="cover">
+  <div class="env" aria-hidden="true">💌</div>
+  <h2>Priyanshi ji ke liye kuch aaya hai</h2>
+  <button class="btn" id="start">Kholiye</button>
+</div>
+<main>
+  <p class="lead">Ek chhoti si wish, sirf aapke liye</p>
+  <h1>Priyanshi ji</h1>
+  <p class="lead">urf <b>pyari Chatori</b></p>
+  <div class="year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+  <h2>Happy New Year</h2>
+
+  <section aria-live="off">
+    <p class="lead" id="cl">Naye saal mein bas itna time baaki hai</p>
+    <div class="count" id="count">
+      <div><span class="num" id="d">0</span>din</div><div><span class="num" id="h">0</span>ghante</div>
+      <div><span class="num" id="m">0</span>min</div><div><span class="num" id="s">0</span>sec</div>
+    </div>
+  </section>
+
+  <div class="food">
+  <section>
+    <h2>Chatori special plate</h2>
+    <p class="lead">6 golgappe, har ek mein ek dua. Ek ek karke khaiye.</p>
+    <p class="tap">👇 Golgappe pe tap karo</p>
+    <div class="plate" id="plate"></div>
+    <p class="say" id="wish" aria-live="polite">0 / 6 golgappe khaye</p>
+  </section>
+
+  <section>
+    <h2>Garma garam momos</h2>
+    <p class="lead">Momos ke bina Chatori ka New Year adhura hai. Har momo mein ek aur dua.</p>
+    <p class="tap">👇 Momos pe tap karo</p>
+    <div class="steamer" id="steamer"></div>
+  </section>
+
+  </div>
+
+  <section>
+    <h2>2027 ka pehla treat</h2>
+    <p class="lead">Chakra ghumaiye, kismat decide karegi.</p>
+    <div class="wheelbox"><div id="wheel"></div></div>
+    <button class="btn" id="spin">Ghumao</button>
+    <p class="say" id="prize" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Ek wish udaiye</h2>
+    <p class="lead">Jo maangna hai likhiye. Ye kahin save ya send nahi hoti, seedha aasman jaati hai.</p>
+    <div class="sky2" id="lsky"></div>
+    <input id="mywish" aria-label="Aapki wish" placeholder="Meri 2027 ki wish...">
+    <button class="btn" id="fly">Lantern udao</button>
+    <p class="say" id="lsay" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Scratch karke dekhiye</h2>
+    <div class="scratch">
+      <p><b>Momo Treat Coupon</b><br>Ek plate garma garam momos.<br>Valid: jab aapka mann ho.</p>
+      <canvas id="foil"></canvas>
+    </div>
+    <button class="link" id="reveal">Seedha dikha do</button>
+  </section>
+
+  <section id="extra" hidden>
+    <p>Golgappe ke baad ek sukhi puri toh banti hai na?</p>
+    <button class="btn" id="open">Sukhi puri lijiye</button>
+  </section>
+
+  <div id="note" hidden>
+    <p>Priyanshi ji,</p>
+    <p>Har naye saal pe log apne liye bahut kuch maangte hain. Meri list mein ek dua aisi hai jo aapke naam se shuru hoti hai.</p>
+    <p>Aap bas aise hi hasti rahiye. Aapki hasi se kisi ka poora din ban jata hai, shayad aapko pata bhi na ho.</p>
+    <p>Baaki kuch baatein hain... jo aap samajhdaar ho, samajh hi jaogi.</p>
+    <p><b>Happy New Year, Chatori.</b></p>
+  </div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wishes=[
+ "Meetha wala: 2027 mein aapke hisse itni khushiyan aayein ki ginte ginte thak jao.",
+ "Teekha wala: jo bhi aapko pareshan kare, usko sabse teekha paani mile.",
+ "Khatta wala: thodi si nok jhok chalti rahe, par udaasi kabhi paas na aaye.",
+ "Chatpata wala: har mahine koi naya sheher, naya swaad, nayi yaad.",
+ "Thanda wala: thak jao toh sukoon mile, aur koi aisa jo bas sun le.",
+ "Special wala: aap jo chupke se maangti ho, woh is saal zaroor mile."];
+let eaten=0,from;
+function pop(icon,text,el){from=el;$('icon').textContent=icon;$('msg').textContent=text;$('box').hidden=false;$('ok').focus({preventScroll:true})}
+function shut(){$('box').hidden=true;if(from)from.focus({preventScroll:true})}
+$('ok').onclick=shut;
+$('box').onclick=e=>{if(e.target===$('box'))shut()};
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+wishes.forEach((w,i)=>{
+  const b=document.createElement('button');b.className='puri';b.setAttribute('aria-label','Golgappa '+(i+1));
+  b.onclick=e=>{
+    burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,40);
+    if(!b.classList.contains('done')){b.classList.add('done');$('wish').textContent=++eaten+' / 6 golgappe khaye';if(eaten===6)$('extra').hidden=false;}
+    pop('🫧',eaten===6?w+' Sab khatam! Ab neeche sukhi puri lena mat bhoolna.':w,b);
+  };
+  $('plate').appendChild(b);
+});
+[
+ "Steamed wala: aapki life mein tension bhaap ban ke ud jaye.",
+ "Fried wala: har din thoda crispy, thoda mazedaar ho.",
+ "Chutney wala: zindagi mein tadka rahe, aur aapki plate kabhi khaali na ho."
+].forEach((w,i)=>{
+  const b=document.createElement('button');b.className='momo';b.setAttribute('aria-label','Momo '+(i+1));
+  b.onclick=e=>{
+    burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,40);
+    b.classList.add('done');pop('🥟',w,b);
+  };
+  $('steamer').appendChild(b);
+});
+$('open').onclick=()=>{
+  $('extra').hidden=true;$('note').hidden=false;
+  $('note').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+  let n=0;const t=setInterval(()=>{show();if(++n>8)clearInterval(t)},600);
+};
+const target=new Date(2027,0,1).getTime();
+function tick(){
+  let t=Math.max(0,target-Date.now())/1000;
+  if(!t){$('cl').textContent='2027 aa gaya! Sabse pehli wish aapko.';$('count').hidden=true;return}
+  $('d').textContent=t/86400|0;$('h').textContent=t/3600%24|0;$('m').textContent=t/60%60|0;$('s').textContent=t%60|0;
+}
+tick();setInterval(tick,1000);
+
+$('start').onclick=()=>{$('cover').classList.add('gone');scrollTo(0,0);for(let i=0;i<5;i++)setTimeout(show,i*300)};
+
+const treats=[['🥟','Momos! Woh bhi extra chutney ke saath.'],['🍫','Chocolate! Saal ki shuruaat meethi.'],['🍕','Pizza! Aakhri slice bhi aapka.'],['🍦','Ice cream! Thand ho toh bhi chalegi.'],['🍜','Chowmein! Garam aur chatpata.'],['🥘','Aapka favourite! Jo bolo wahi.']];
+treats.forEach((t,i)=>{const e=document.createElement('span');e.textContent=t[0];e.style.rotate=(i*60+30)+'deg';$('wheel').appendChild(e)});
+let turn=0;
+$('spin').onclick=()=>{
+  const k=Math.random()*6|0;turn+=1800+((360-(k*60+30)-turn%360)+360)%360;
+  $('wheel').style.rotate=turn+'deg';$('spin').disabled=true;$('prize').textContent='Ghoom raha hai...';
+  setTimeout(()=>{$('prize').textContent=treats[k][1];pop(treats[k][0],treats[k][1],$('spin'));$('spin').disabled=false;show();show()},calm?50:4100);
+};
+$('fly').onclick=()=>{
+  if(!$('mywish').value.trim()){$('lsay').textContent='Pehle wish likhiye, phir udegi.';return}
+  const l=document.createElement('div');l.className='lantern';l.style.left=20+Math.random()*55+'%';$('lsky').appendChild(l);setTimeout(()=>l.remove(),7000);
+  $('mywish').value='';$('lsay').textContent='Ud gayi! Dua hai ye poori ho.';
+};
+const foil=$('foil'),f=foil.getContext('2d');
+function paint(){
+  foil.width=foil.clientWidth;foil.height=foil.clientHeight;
+  f.fillStyle='#c9a24b';f.fillRect(0,0,foil.width,foil.height);
+  f.fillStyle='#2b2150';f.font='800 22px sans-serif';f.textAlign='center';f.fillText('Yahan ghisiye',foil.width/2,foil.height/2);
+  f.globalCompositeOperation='destination-out';
+}
+paint();
+function rub(e){const r=foil.getBoundingClientRect();f.beginPath();f.arc(e.clientX-r.left,e.clientY-r.top,22,0,7);f.fill()}
+foil.onpointerdown=e=>{foil.setPointerCapture(e.pointerId);rub(e)};
+foil.onpointermove=e=>{if(e.buttons)rub(e)};
+$('reveal').onclick=()=>{foil.hidden=true;$('reveal').hidden=true};
+
+const c=$('sky'),x=c.getContext('2d');let W,H,parts=[];
+const stars=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*6]);
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
+size();addEventListener('resize',size);
+function burst(px,py,n){
+  if(calm)return;
+  const col=['#ffc861','#ff8fab','#8ee3ff','#fff4e6'][Math.random()*4|0];
+  for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=1+Math.random()*3;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col})}
+}
+function show(){burst(W*(.15+Math.random()*.7),H*(.1+Math.random()*.4),60)}
+function draw(t){
+  x.clearRect(0,0,W,H);
+  x.fillStyle='#fff';
+  stars.forEach(s=>{x.globalAlpha=.25+.5*Math.abs(Math.sin(t/900+s[2]));x.fillRect(s[0]*W,s[1]*H,2,2)});
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.98;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill()});
+  x.globalAlpha=1;requestAnimationFrame(draw);
+}
+if(!calm){
+  requestAnimationFrame(draw);
+  setInterval(()=>{if(!document.hidden)show()},3500);
+  setInterval(()=>{if(document.hidden)return;const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*92+'vw';h.style.fontSize=12+Math.random()*14+'px';h.style.animationDuration=8+Math.random()*5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),13000)},1400);
+}
+</script>
